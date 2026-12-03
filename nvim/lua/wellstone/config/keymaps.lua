@@ -17,3 +17,12 @@ map("n", "<leader>ws", "<cmd>split<cr>", { desc = "아래로 분할" })
 map("n", "<leader>wv", "<cmd>vsplit<cr>", { desc = "오른쪽으로 분할" })
 map("n", "<leader>wx", "<cmd>close<cr>", { desc = "현재 창 닫기" })
 map("n", "<leader>wo", "<cmd>only<cr>", { desc = "현재 창만 남기기" })
+
+-- 파일 탐색기 (oil.nvim)
+map("n", "<leader>e", function()
+  if vim.bo.filetype == "oil" then
+    require("oil").close()
+  else
+    vim.cmd.Oil()
+  end
+end, { desc = "파일 탐색기 열기/닫기" })

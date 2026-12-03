@@ -106,6 +106,8 @@ mv ~/.local/state/nvim ~/.local/state/nvim.bak
 mv ~/.cache/nvim ~/.cache/nvim.bak
 ```
 
+플러그인은 내장 매니저 `vim.pack`으로 관리한다 (Neovim 0.12 이상). `nvim`을 처음 켜면 설치 확인을 묻고, `nvim-pack-lock.json`에 기록된 버전으로 내려받는다. 업데이트는 `:lua vim.pack.update()`.
+
 ## 단축키
 
 ### Neovim (리더: Space)
@@ -116,6 +118,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space w s` / `Space w v` | 아래 / 오른쪽으로 분할 |
 | `Space w x` | 현재 창 닫기 |
 | `Space w o` | 현재 창만 남기기 |
+| `Space e` | 파일 탐색기(oil.nvim) 열기/닫기. 현재 파일의 폴더에서 시작 |
+| `-` (탐색기 안) | 상위 폴더로 |
 | `Space t t` | 플로팅 터미널 열기/숨기기 |
 | `Space t s` / `Space t v` | 아래 / 오른쪽 터미널 |
 | `Esc Esc` | 터미널에서 일반 모드로 |
