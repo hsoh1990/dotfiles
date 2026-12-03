@@ -1,0 +1,16 @@
+#
+
+# theme
+theme = wellstone-warm
+background-opacity = 0.9
+background-blur = 20 
+
+#key bind
+macos-option-as-alt = true
+
+keybind = cmd+shift+h=goto_split:left
+keybind = cmd+shift+l=goto_split:right
+keybind = cmd+shift+k=goto_split:top
+keybind = cmd+shift+j=goto_split:bottom
+
+

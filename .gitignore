@@ -3,6 +3,7 @@
 
 # 추적할 항목만 예외로 허용
 !/nvim/
+!/ghostty/
 !/tmux/
 !/vscode/
 !/.gitignore
