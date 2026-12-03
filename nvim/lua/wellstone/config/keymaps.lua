@@ -25,3 +25,21 @@ map("n", "<leader>e", function() require("oil").toggle_float() end, { desc = "�
 map("n", "<leader>o", function() Snacks.picker.files() end, { desc = "파일 찾기" })
 map("n", "<leader>f", function() Snacks.picker.grep() end, { desc = "내용 검색" })
 map("n", "<leader>r", function() Snacks.picker.recent() end, { desc = "최근 파일" })
+
+-- git 변경 (gitsigns.nvim) — 키는 임시
+map("n", "<leader>gj", function() require("gitsigns").nav_hunk("next") end, { desc = "다음 변경으로" })
+map("n", "<leader>gk", function() require("gitsigns").nav_hunk("prev") end, { desc = "이전 변경으로" })
+map("n", "<leader>gd", function() require("gitsigns").preview_hunk() end, { desc = "변경 미리보기" })
+map("n", "<leader>gr", function() require("gitsigns").reset_hunk() end, { desc = "이 변경 되돌리기" })
+
+-- diff 뷰어 (diffview.nvim): 바뀐 파일 전체 비교
+map("n", "<leader>gD", function()
+  if require("diffview.lib").get_current_view() then
+    vim.cmd.DiffviewClose()
+  else
+    vim.cmd.DiffviewOpen()
+  end
+end, { desc = "diff 뷰어 열기/닫기" })
+
+-- lazygit (snacks.nvim)
+map("n", "<leader>gg", function() require("wellstone.utils.lazygit").open() end, { desc = "lazygit 열기" })

@@ -142,6 +142,11 @@ local groups = {
   Added = { fg = c.green },
   Removed = { fg = c.red },
   Changed = { fg = c.blue },
+
+  -- gitsigns
+  GitSignsAdd = { fg = c.green },
+  GitSignsChange = { fg = c.blue },
+  GitSignsDelete = { fg = c.red },
 }
 
 for name, hl in pairs(groups) do

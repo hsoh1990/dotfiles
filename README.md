@@ -124,6 +124,13 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space o` | 파일 찾기 (이름으로) |
 | `Space f` | 내용 검색 (모든 파일의 내부 내용) |
 | `Space r` | 최근 파일 |
+| `Space g j` / `Space g k` | 다음 / 이전 git 변경으로 이동 |
+| `Space g d` | 변경 미리보기 (이전 내용과 비교) |
+| `Space g r` | 커서가 있는 변경만 되돌리기 |
+| `Space g D` | diff 뷰어(diffview.nvim) 열기/닫기. 바뀐 파일 전체를 좌우로 비교 |
+| `Tab` / `Shift+Tab` (diff 뷰어 안) | 다음 / 이전 파일 |
+| `Space g g` | lazygit을 플로팅 창으로 열기. `q`로 닫기 |
+| `Ctrl+j` / `Ctrl+k` (lazygit 안) | 아래 / 위로 이동 |
 | `Space t t` | 플로팅 터미널 열기/숨기기 |
 | `Space t s` / `Space t v` | 아래 / 오른쪽 터미널 |
 | `Esc Esc` | 터미널에서 일반 모드로 |

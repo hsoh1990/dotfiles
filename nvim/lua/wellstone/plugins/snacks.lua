@@ -1,4 +1,5 @@
 -- snacks.nvim은 기능 묶음이다. 여기서 켠 것만 동작한다.
 require("snacks").setup({
   picker = { enabled = true },
+  lazygit = { enabled = true },
 })

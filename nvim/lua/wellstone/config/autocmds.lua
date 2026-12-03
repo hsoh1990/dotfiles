@@ -6,3 +6,12 @@ vim.api.nvim_create_autocmd("WinEnter", {
     end
   end,
 })
+
+-- 외부(에이전트 등)에서 바뀐 파일을 자동으로 다시 읽기
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeave" }, {
+  callback = function()
+    if vim.bo.buftype == "" and vim.fn.getcmdwintype() == "" then
+      vim.cmd.checktime()
+    end
+  end,
+})
