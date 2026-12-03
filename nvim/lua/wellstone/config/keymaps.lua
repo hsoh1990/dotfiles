@@ -26,3 +26,8 @@ map("n", "<leader>e", function()
     vim.cmd.Oil()
   end
 end, { desc = "파일 탐색기 열기/닫기" })
+
+-- 피커 (snacks.nvim) — 키는 임시
+map("n", "<leader>o", function() Snacks.picker.files() end, { desc = "파일 찾기" })
+map("n", "<leader>f", function() Snacks.picker.grep() end, { desc = "내용 검색" })
+map("n", "<leader>r", function() Snacks.picker.recent() end, { desc = "최근 파일" })

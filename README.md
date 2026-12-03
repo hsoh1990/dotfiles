@@ -120,6 +120,9 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space w o` | 현재 창만 남기기 |
 | `Space e` | 파일 탐색기(oil.nvim) 열기/닫기. 현재 파일의 폴더에서 시작 |
 | `-` (탐색기 안) | 상위 폴더로 |
+| `Space o` | 파일 찾기 (이름으로) |
+| `Space f` | 내용 검색 (모든 파일의 내부 내용) |
+| `Space r` | 최근 파일 |
 | `Space t t` | 플로팅 터미널 열기/숨기기 |
 | `Space t s` / `Space t v` | 아래 / 오른쪽 터미널 |
 | `Esc Esc` | 터미널에서 일반 모드로 |
