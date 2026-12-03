@@ -177,6 +177,7 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space g j` / `Space g k` | 다음 / 이전 변경으로 이동 |
 | `Space g d` | 커서가 있는 변경을 이전 내용과 비교 |
 | `Space g r` | 커서가 있는 변경만 되돌리기 |
+| `Space g b` | 커서가 있는 줄을 고친 커밋 보기 (blame) |
 
 #### diffview.nvim (diff 뷰어)
 

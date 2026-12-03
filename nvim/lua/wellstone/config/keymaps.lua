@@ -49,6 +49,7 @@ map("n", "<leader>gj", function() require("gitsigns").nav_hunk("next") end, { de
 map("n", "<leader>gk", function() require("gitsigns").nav_hunk("prev") end, { desc = "이전 변경으로" })
 map("n", "<leader>gd", function() require("gitsigns").preview_hunk() end, { desc = "변경 미리보기" })
 map("n", "<leader>gr", function() require("gitsigns").reset_hunk() end, { desc = "이 변경 되돌리기" })
+map("n", "<leader>gb", function() require("gitsigns").blame_line({ full = true }) end, { desc = "이 줄을 고친 커밋 보기" })
 
 -- diff 뷰어 (diffview.nvim): 바뀐 파일 전체 비교
 map("n", "<leader>gD", function()
