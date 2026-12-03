@@ -60,6 +60,7 @@ local groups = {
   PmenuThumb = { bg = c.muted },
   Folded = { fg = c.dim, bg = c.bg_light },
   FoldColumn = { fg = c.muted },
+  CursorLineFold = { fg = c.accent },
   NonText = { fg = c.faint },
   Whitespace = { fg = c.faint },
   SpecialKey = { fg = c.faint },
@@ -175,6 +176,20 @@ local groups = {
   RenderMarkdownUnchecked = { fg = c.dim },
   RenderMarkdownTableHead = { fg = c.blue },
   RenderMarkdownTableRow = { fg = c.muted },
+
+  -- which-key
+  WhichKey = { fg = c.accent, bold = true },
+  WhichKeyGroup = { fg = c.yellow },
+  WhichKeyDesc = { fg = c.fg },
+  WhichKeySeparator = { fg = c.muted },
+  WhichKeyNormal = { fg = c.fg },
+  WhichKeyBorder = { fg = c.muted },
+  WhichKeyTitle = { fg = c.accent, bold = true },
+  WhichKeyValue = { fg = c.dim },
+
+  -- snacks 들여쓰기 안내선
+  SnacksIndent = { fg = c.sel },
+  SnacksIndentScope = { fg = c.dim },
 
   -- noice
   NoiceCmdlinePopup = { fg = c.fg },

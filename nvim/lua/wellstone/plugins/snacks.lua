@@ -3,4 +3,6 @@ require("snacks").setup({
   picker = { enabled = true },
   lazygit = { enabled = true },
   image = { enabled = true },
+  statuscolumn = { enabled = true, folds = { open = true } },
+  indent = { enabled = true, animate = { enabled = false } },
 })

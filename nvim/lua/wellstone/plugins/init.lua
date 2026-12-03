@@ -10,6 +10,7 @@ vim.pack.add({
   "https://github.com/folke/noice.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/nvim-treesitter/nvim-treesitter",
+  "https://github.com/folke/which-key.nvim",
 })
 
 require("wellstone.plugins.oil")
@@ -21,3 +22,4 @@ require("wellstone.plugins.im-select")
 require("wellstone.plugins.noice")
 require("wellstone.plugins.lualine")
 require("wellstone.plugins.treesitter")
+require("wellstone.plugins.which-key")

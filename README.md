@@ -135,6 +135,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space t t` | 플로팅 터미널 열기/숨기기 |
 | `Space t s` / `Space t v` | 아래 / 오른쪽 터미널 |
 | `Esc Esc` | 터미널에서 일반 모드로 |
+| `za` | 커서가 있는 블록 접기/펼치기 (왼쪽 화살표 클릭도 가능) |
+| `zM` / `zR` | 전부 접기 / 전부 펼치기 |
 | `Ctrl+a` | 전체 선택 |
 | `y` (선택 중) | 복사. 시스템 클립보드로 들어가서 다른 앱에 붙여넣을 수 있다 |
 
@@ -185,6 +187,10 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space m` | 렌더링 켜기/끄기 |
 
 문서 속 이미지와 mermaid 다이어그램은 snacks.nvim의 이미지 기능이 그림으로 표시한다 (Ghostty 필요).
+
+#### which-key.nvim (키 안내)
+
+`Space`를 누르고 잠깐 기다리면 이어서 누를 수 있는 키와 설명이 오른쪽 아래에 뜬다. `g`, `z` 같은 기본 키에서도 뜬다. 따로 외울 키는 없다.
 
 #### noice.nvim (명령줄 입력창)
 

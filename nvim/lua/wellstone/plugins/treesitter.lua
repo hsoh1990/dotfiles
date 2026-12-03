@@ -5,9 +5,12 @@ require("nvim-treesitter").install({
   "html", "css", "diff", "gitcommit", "markdown", "markdown_inline",
 })
 
--- 파서가 있는 파일은 treesitter로 색칠
+-- 파서가 있는 파일은 treesitter로 색칠하고, 코드 구조대로 접을 수 있게 한다
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
-    pcall(vim.treesitter.start, args.buf)
+    if pcall(vim.treesitter.start, args.buf) then
+      vim.wo[0][0].foldmethod = "expr"
+      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end
   end,
 })
