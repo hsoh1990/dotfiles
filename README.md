@@ -106,6 +106,32 @@ mv ~/.local/state/nvim ~/.local/state/nvim.bak
 mv ~/.cache/nvim ~/.cache/nvim.bak
 ```
 
+## 단축키
+
+### Neovim (리더: Space)
+
+| 키 | 동작 |
+|---|---|
+| `Ctrl+h/j/k/l` | 창 이동 (터미널 안에서도 동작) |
+| `Space w s` / `Space w v` | 아래 / 오른쪽으로 분할 |
+| `Space w x` | 현재 창 닫기 |
+| `Space w o` | 현재 창만 남기기 |
+| `Space t t` | 플로팅 터미널 열기/숨기기 |
+| `Space t s` / `Space t v` | 아래 / 오른쪽 터미널 |
+| `Esc Esc` | 터미널에서 일반 모드로 |
+
+### Ghostty (prefix: Ctrl+g)
+
+| 키 | 동작 |
+|---|---|
+| `Ctrl+g` `s` / `v` | 아래 / 오른쪽으로 분할 |
+| `Ctrl+g` `h/j/k/l`, `Cmd+Shift+h/j/k/l` | 분할 이동 |
+| `Ctrl+g` `Ctrl+h/j/k/l` | 분할 크기 조절 |
+| `Ctrl+g` `x` | 현재 분할 닫기 |
+| `Ctrl+g` `z` | 현재 분할 확대 토글 |
+| `Ctrl+g` `c` | 새 탭 |
+| `Ctrl+g` `Ctrl+g` | 원래 `Ctrl+g`를 안쪽 프로그램에 전달 |
+
 ## VSCode
 
 ```bash
