@@ -118,6 +118,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 코드 색칠은 treesitter를 쓴다. 언어별 파서는 `nvim-treesitter`가 처음 실행 때 내려받아 빌드한다 (`tree-sitter-cli`와 C 컴파일러 필요). 언어를 추가하려면 `nvim/lua/wellstone/plugins/treesitter.lua`의 목록에 넣는다.
 
+언어 서버(LSP)는 `mason.nvim`이 처음 실행 때 내려받는다 (Node 필요). 서버를 추가하려면 `nvim/lua/wellstone/plugins/lsp.lua`의 목록에 넣는다. 설치 상태는 `:Mason`으로 본다.
+
 아래 상태줄은 `lualine.nvim`이 그린다. 왼쪽부터 모드, git 브랜치, 변경 줄 수, 파일 경로, 오른쪽에 파일 종류와 커서 위치.
 
 ## 단축키
@@ -188,6 +190,21 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space m` | 렌더링 켜기/끄기 |
 
 문서 속 이미지와 mermaid 다이어그램은 snacks.nvim의 이미지 기능이 그림으로 표시한다 (Ghostty 필요).
+
+#### LSP (nvim-lspconfig, mason.nvim)
+
+언어 서버가 붙은 파일에서만 동작한다. 대상: HTML, CSS, Tailwind, JavaScript, TypeScript, Lua.
+
+| 키 | 동작 |
+|---|---|
+| `gd` | 정의로 이동 |
+| `grr` | 쓰이는 곳 찾기 |
+| `K` | 커서 아래 함수·변수의 타입과 설명 보기 |
+| `grn` | 이름 바꾸기 (쓰이는 곳 전부) |
+| `gra` | 코드 액션 (자동 수정 제안) |
+| `]d` / `[d` | 다음 / 이전 오류로 |
+| `Space d` | 이 파일의 오류 목록 |
+| `Ctrl+o` | 이동하기 전 위치로 돌아가기 |
 
 #### which-key.nvim (키 안내)
 
