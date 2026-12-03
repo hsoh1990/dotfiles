@@ -23,6 +23,13 @@ map("c", "<C-k>", "<C-p>", { desc = "완성 목록 위로" })
 map("n", "<leader>b", function() Snacks.picker.buffers() end, { desc = "열린 파일 목록" })
 map("n", "<leader>x", function() Snacks.bufdelete() end, { desc = "현재 파일 닫기" })
 
+-- 포매터 (conform.nvim)
+map("n", "<leader>cf", function() require("conform").format() end, { desc = "지금 코드 정리 (prettier)" })
+map("n", "<leader>cF", function()
+  vim.g.format_on_save = vim.g.format_on_save == false
+  vim.notify("저장할 때 자동 정리: " .. (vim.g.format_on_save and "켜짐" or "꺼짐"))
+end, { desc = "저장할 때 자동 정리 켜기/끄기" })
+
 -- 창 분할·닫기
 map("n", "<leader>ws", "<cmd>split<cr>", { desc = "아래로 분할" })
 map("n", "<leader>wv", "<cmd>vsplit<cr>", { desc = "오른쪽으로 분할" })

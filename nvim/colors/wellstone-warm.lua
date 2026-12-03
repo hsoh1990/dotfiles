@@ -192,6 +192,22 @@ local groups = {
   SnacksIndent = { fg = c.sel },
   SnacksIndentScope = { fg = c.dim },
 
+  -- blink.cmp (자동완성)
+  BlinkCmpMenu = { fg = c.white },
+  BlinkCmpMenuBorder = { fg = c.muted },
+  BlinkCmpMenuSelection = { fg = c.bright, bg = c.sel },
+  BlinkCmpLabelMatch = { fg = c.accent },
+  BlinkCmpLabelDetail = { fg = c.dim },
+  BlinkCmpLabelDescription = { fg = c.dim },
+  BlinkCmpKind = { fg = c.dim },
+  BlinkCmpSource = { fg = c.dim },
+  BlinkCmpDoc = { fg = c.fg },
+  BlinkCmpDocBorder = { fg = c.muted },
+  BlinkCmpDocSeparator = { fg = c.muted },
+  BlinkCmpSignatureHelp = { fg = c.fg },
+  BlinkCmpSignatureHelpBorder = { fg = c.muted },
+  BlinkCmpGhostText = { fg = c.muted },
+
   -- noice
   NoiceCmdlinePopup = { fg = c.fg },
   NoiceCmdlinePopupBorder = { fg = c.muted },

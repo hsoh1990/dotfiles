@@ -5,6 +5,7 @@ local servers = {
   ["tailwindcss-language-server"] = "tailwindcss",
   ["typescript-language-server"] = "ts_ls", -- js, ts
   ["lua-language-server"] = "lua_ls",
+  ["eslint-lsp"] = "eslint", -- 프로젝트의 eslint 규칙 위반을 오류로 표시
 }
 
 require("mason").setup({ ui = { border = "rounded" } })

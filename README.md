@@ -120,6 +120,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 언어 서버(LSP)는 `mason.nvim`이 처음 실행 때 내려받는다 (Node 필요). 서버를 추가하려면 `nvim/lua/wellstone/plugins/lsp.lua`의 목록에 넣는다. 설치 상태는 `:Mason`으로 본다.
 
+저장할 때 `conform.nvim`이 prettier로 코드를 정리한다. 프로젝트에 prettier 설정 파일이 있고 `node_modules`에 prettier가 설치돼 있을 때만 동작한다.
+
 아래 상태줄은 `lualine.nvim`이 그린다. 왼쪽부터 모드, git 브랜치, 변경 줄 수, 파일 경로, 오른쪽에 파일 종류와 커서 위치.
 
 ## 단축키
@@ -193,7 +195,7 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 #### LSP (nvim-lspconfig, mason.nvim)
 
-언어 서버가 붙은 파일에서만 동작한다. 대상: HTML, CSS, Tailwind, JavaScript, TypeScript, Lua.
+언어 서버가 붙은 파일에서만 동작한다. 대상: HTML, CSS, Tailwind, JavaScript, TypeScript, Lua. 프로젝트에 eslint 설정이 있으면 규칙 위반도 오류로 표시한다.
 
 | 키 | 동작 |
 |---|---|
@@ -206,7 +208,19 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space d` | 이 파일의 오류 목록 |
 | `Space c i` | 빠진 import 전부 추가 (JS/TS) |
 | `Space c o` | 안 쓰는 import 삭제·정렬 (JS/TS) |
+| `Space c f` | 지금 코드 정리 (prettier) |
+| `Space c F` | 저장할 때 자동 정리 켜기/끄기 |
 | `Ctrl+o` | 이동하기 전 위치로 돌아가기 |
+
+#### blink.cmp (자동완성)
+
+입력하는 동안 후보 목록이 뜬다. 다른 파일의 함수를 고르면 import도 같이 들어간다.
+
+| 키 | 동작 |
+|---|---|
+| `Ctrl+j` / `Ctrl+k` | 후보 아래 / 위로 이동 |
+| `Enter` | 선택 |
+| `Ctrl+e` | 목록 닫기 |
 
 #### which-key.nvim (키 안내)
 

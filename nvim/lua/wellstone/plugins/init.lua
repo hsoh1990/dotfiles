@@ -13,6 +13,8 @@ vim.pack.add({
   "https://github.com/folke/which-key.nvim",
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/mason-org/mason.nvim",
+  "https://github.com/stevearc/conform.nvim",
+  { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 })
 
 require("wellstone.plugins.oil")
@@ -26,3 +28,5 @@ require("wellstone.plugins.lualine")
 require("wellstone.plugins.treesitter")
 require("wellstone.plugins.which-key")
 require("wellstone.plugins.lsp")
+require("wellstone.plugins.blink")
+require("wellstone.plugins.conform")
