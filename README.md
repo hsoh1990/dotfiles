@@ -204,6 +204,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `gra` | 코드 액션 (자동 수정 제안) |
 | `]d` / `[d` | 다음 / 이전 오류로 |
 | `Space d` | 이 파일의 오류 목록 |
+| `Space c i` | 빠진 import 전부 추가 (JS/TS) |
+| `Space c o` | 안 쓰는 import 삭제·정렬 (JS/TS) |
 | `Ctrl+o` | 이동하기 전 위치로 돌아가기 |
 
 #### which-key.nvim (키 안내)

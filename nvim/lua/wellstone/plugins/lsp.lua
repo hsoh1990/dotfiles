@@ -45,8 +45,34 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local function map(lhs, rhs, desc)
       vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
     end
+    map("K", function() vim.lsp.buf.hover({ border = "rounded" }) end, "커서 아래 설명 보기")
     map("gd", function() Snacks.picker.lsp_definitions() end, "정의로 이동")
     map("grr", function() Snacks.picker.lsp_references() end, "쓰이는 곳 찾기")
     map("<leader>d", function() Snacks.picker.diagnostics_buffer() end, "이 파일의 오류 목록")
+
+    -- import 정리 (js, ts). 서버에 종류별 수정을 요청해 차례로 적용한다
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.name == "ts_ls" then
+      local function source_action(kinds)
+        return function()
+          for _, kind in ipairs(kinds) do
+            local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
+            params.context = { only = { kind }, diagnostics = {} }
+            local res = client:request_sync("textDocument/codeAction", params, 3000, args.buf)
+            for _, action in ipairs(res and res.result or {}) do
+              if action.edit then
+                vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+              end
+            end
+          end
+        end
+      end
+      map("<leader>ci", source_action({ "source.addMissingImports.ts" }), "빠진 import 전부 추가")
+      map(
+        "<leader>co",
+        source_action({ "source.removeUnusedImports.ts", "source.organizeImports" }),
+        "안 쓰는 import 삭제·정렬"
+      )
+    end
   end,
 })

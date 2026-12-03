@@ -7,6 +7,7 @@ wk.setup({
 
 -- 묶음 이름
 wk.add({
+  { "<leader>c", group = "코드" },
   { "<leader>g", group = "git" },
   { "<leader>t", group = "터미널" },
   { "<leader>w", group = "창" },
