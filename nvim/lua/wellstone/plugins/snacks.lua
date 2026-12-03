@@ -2,4 +2,5 @@
 require("snacks").setup({
   picker = { enabled = true },
   lazygit = { enabled = true },
+  image = { enabled = true },
 })

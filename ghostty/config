@@ -27,6 +27,8 @@ keybind = ctrl+g>l=goto_split:right
 keybind = ctrl+g>x=close_surface
 keybind = ctrl+g>z=toggle_split_zoom
 keybind = ctrl+g>c=new_tab
+# 현재 경로를 Finder로 열기 (셸 프롬프트에서만)
+keybind = ctrl+g>o=text:open .\n
 keybind = ctrl+g>ctrl+h=resize_split:left,50
 keybind = ctrl+g>ctrl+j=resize_split:down,50
 keybind = ctrl+g>ctrl+k=resize_split:up,50

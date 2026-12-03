@@ -64,7 +64,13 @@ ln -s ~/.config/zsh/zshrc ~/.zshrc
 ### 5. 기본 도구
 
 ```bash
-brew install neovim im-select ripgrep fd lazygit
+brew install neovim im-select ripgrep fd lazygit imagemagick
+```
+
+마크다운 속 mermaid 다이어그램을 nvim 안에 그림으로 표시하려면 `mermaid-cli`도 설치한다 (Node 필요, 7단계의 nvm 설치 후).
+
+```bash
+npm install -g @mermaid-js/mermaid-cli
 ```
 
 ### 6. 앱
@@ -112,28 +118,63 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 ### Neovim (리더: Space)
 
+#### 기본 (플러그인 없음)
+
 | 키 | 동작 |
 |---|---|
 | `Ctrl+h/j/k/l` | 창 이동 (터미널 안에서도 동작) |
 | `Space w s` / `Space w v` | 아래 / 오른쪽으로 분할 |
 | `Space w x` | 현재 창 닫기 |
 | `Space w o` | 현재 창만 남기기 |
-| `Space e` | 파일 탐색기(oil.nvim)를 플로팅 창으로 열기/닫기. 현재 파일의 폴더에서 시작 |
-| `-` / `Esc` (탐색기 안) | 상위 폴더로 / 닫기 |
-| `Ctrl+j` / `Ctrl+k` (탐색기 안) | 아래 / 위 줄로 이동 |
-| `Space o` | 파일 찾기 (이름으로) |
-| `Space f` | 내용 검색 (모든 파일의 내부 내용) |
-| `Space r` | 최근 파일 |
-| `Space g j` / `Space g k` | 다음 / 이전 git 변경으로 이동 |
-| `Space g d` | 변경 미리보기 (이전 내용과 비교) |
-| `Space g r` | 커서가 있는 변경만 되돌리기 |
-| `Space g D` | diff 뷰어(diffview.nvim) 열기/닫기. 바뀐 파일 전체를 좌우로 비교 |
-| `Tab` / `Shift+Tab` (diff 뷰어 안) | 다음 / 이전 파일 |
-| `Space g g` | lazygit을 플로팅 창으로 열기. `q`로 닫기 |
-| `Ctrl+j` / `Ctrl+k` (lazygit 안) | 아래 / 위로 이동 |
 | `Space t t` | 플로팅 터미널 열기/숨기기 |
 | `Space t s` / `Space t v` | 아래 / 오른쪽 터미널 |
 | `Esc Esc` | 터미널에서 일반 모드로 |
+
+#### oil.nvim (파일 탐색기)
+
+| 키 | 동작 |
+|---|---|
+| `Space e` | 플로팅 창으로 열기/닫기. 현재 파일의 폴더에서 시작 |
+| `Enter` | 파일이나 폴더 열기 |
+| `-` | 상위 폴더로 |
+| `Ctrl+j` / `Ctrl+k` | 아래 / 위 줄로 이동 |
+| `Esc` | 닫기 |
+
+이름을 고치거나 줄을 추가·삭제한 뒤 `:w`로 저장하면 실제 파일에 반영된다.
+
+#### snacks.nvim (피커, lazygit)
+
+| 키 | 동작 |
+|---|---|
+| `Space o` | 파일 찾기 (이름으로) |
+| `Space f` | 내용 검색 (모든 파일의 내부 내용) |
+| `Space r` | 최근 파일 |
+| `Ctrl+j` / `Ctrl+k` (피커 안) | 아래 / 위로 이동 |
+| `Space g g` | lazygit을 플로팅 창으로 열기. `q`로 닫기 |
+| `Ctrl+h/j/k/l` (lazygit 안) | 패널 / 항목 이동 |
+
+#### gitsigns.nvim (바뀐 줄 표시)
+
+| 키 | 동작 |
+|---|---|
+| `Space g j` / `Space g k` | 다음 / 이전 변경으로 이동 |
+| `Space g d` | 커서가 있는 변경을 이전 내용과 비교 |
+| `Space g r` | 커서가 있는 변경만 되돌리기 |
+
+#### diffview.nvim (diff 뷰어)
+
+| 키 | 동작 |
+|---|---|
+| `Space g D` | 열기/닫기. 바뀐 파일 전체를 좌우로 비교 |
+| `Tab` / `Shift+Tab` | 다음 / 이전 파일 |
+
+#### render-markdown.nvim (마크다운 렌더링)
+
+| 키 | 동작 |
+|---|---|
+| `Space m` | 렌더링 켜기/끄기 |
+
+문서 속 이미지와 mermaid 다이어그램은 snacks.nvim의 이미지 기능이 그림으로 표시한다 (Ghostty 필요).
 
 ### Ghostty (prefix: Ctrl+g)
 
@@ -145,6 +186,7 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Ctrl+g` `x` | 현재 분할 닫기 |
 | `Ctrl+g` `z` | 현재 분할 확대 토글 |
 | `Ctrl+g` `c` | 새 탭 |
+| `Ctrl+g` `o` | 현재 경로를 Finder로 열기 (셸 프롬프트에서만) |
 | `Ctrl+g` `Ctrl+g` | 원래 `Ctrl+g`를 안쪽 프로그램에 전달 |
 
 ## VSCode

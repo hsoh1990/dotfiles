@@ -21,12 +21,12 @@ map("n", "<leader>wo", "<cmd>only<cr>", { desc = "현재 창만 남기기" })
 -- 파일 탐색기 (oil.nvim)
 map("n", "<leader>e", function() require("oil").toggle_float() end, { desc = "파일 탐색기 열기/닫기" })
 
--- 피커 (snacks.nvim) — 키는 임시
+-- 피커 (snacks.nvim)
 map("n", "<leader>o", function() Snacks.picker.files() end, { desc = "파일 찾기" })
 map("n", "<leader>f", function() Snacks.picker.grep() end, { desc = "내용 검색" })
 map("n", "<leader>r", function() Snacks.picker.recent() end, { desc = "최근 파일" })
 
--- git 변경 (gitsigns.nvim) — 키는 임시
+-- git 변경 (gitsigns.nvim)
 map("n", "<leader>gj", function() require("gitsigns").nav_hunk("next") end, { desc = "다음 변경으로" })
 map("n", "<leader>gk", function() require("gitsigns").nav_hunk("prev") end, { desc = "이전 변경으로" })
 map("n", "<leader>gd", function() require("gitsigns").preview_hunk() end, { desc = "변경 미리보기" })
@@ -43,3 +43,6 @@ end, { desc = "diff 뷰어 열기/닫기" })
 
 -- lazygit (snacks.nvim)
 map("n", "<leader>gg", function() require("wellstone.utils.lazygit").open() end, { desc = "lazygit 열기" })
+
+-- 마크다운 렌더링 (render-markdown.nvim)
+map("n", "<leader>m", "<cmd>RenderMarkdown toggle<cr>", { desc = "마크다운 렌더링 켜기/끄기" })

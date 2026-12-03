@@ -147,6 +147,26 @@ local groups = {
   GitSignsAdd = { fg = c.green },
   GitSignsChange = { fg = c.blue },
   GitSignsDelete = { fg = c.red },
+
+  -- render-markdown
+  ["@markup.heading.1.markdown"] = { fg = c.orange, bold = true },
+  ["@markup.heading.2.markdown"] = { fg = c.blue, bold = true },
+  ["@markup.heading.3.markdown"] = { fg = c.yellow, bold = true },
+  ["@markup.heading.4.markdown"] = { fg = c.green, bold = true },
+  ["@markup.heading.5.markdown"] = { fg = c.magenta, bold = true },
+  ["@markup.heading.6.markdown"] = { fg = c.cyan, bold = true },
+  RenderMarkdownH1Bg = { bg = c.sel },
+  RenderMarkdownH2Bg = { bg = c.bg_light },
+  RenderMarkdownH3Bg = { bg = c.bg_light },
+  RenderMarkdownH4Bg = { bg = c.bg_light },
+  RenderMarkdownH5Bg = { bg = c.bg_light },
+  RenderMarkdownH6Bg = { bg = c.bg_light },
+  RenderMarkdownCode = { bg = c.bg_dark },
+  RenderMarkdownBullet = { fg = c.orange },
+  RenderMarkdownChecked = { fg = c.green },
+  RenderMarkdownUnchecked = { fg = c.dim },
+  RenderMarkdownTableHead = { fg = c.blue },
+  RenderMarkdownTableRow = { fg = c.muted },
 }
 
 for name, hl in pairs(groups) do
