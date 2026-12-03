@@ -114,6 +114,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 플러그인은 내장 매니저 `vim.pack`으로 관리한다 (Neovim 0.12 이상). `nvim`을 처음 켜면 설치 확인을 묻고, `nvim-pack-lock.json`에 기록된 버전으로 내려받는다. 업데이트는 `:lua vim.pack.update()`.
 
+한글 입력은 `im-select.nvim`이 자동으로 전환한다. 입력 모드를 벗어나면 영문으로 바뀌고, 다시 들어가면 직전에 쓰던 입력 소스로 돌아온다 (`im-select` 필요).
+
 ## 단축키
 
 ### Neovim (리더: Space)
