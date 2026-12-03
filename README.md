@@ -1,84 +1,114 @@
-# pc environment config
+# dotfiles
 
-## NeoVim & tmux install
+macOS 개발 환경 설정. `~/.config` 자체가 이 저장소다.
+
+| 폴더 | 내용 |
+|---|---|
+| `ghostty/` | 터미널 설정, Wellstone Warm 테마 |
+| `nvim/` | Neovim 설정 (LazyVim 제거 후 직접 조립 중) |
+| `vscode/` | settings.json, keybindings.json |
+| `zsh/` | `zshrc`. `~/.zshrc`가 이 파일을 가리키는 심링크 |
+| `tmux/` | 로컬에서는 Ghostty 분할로 대체. 원격용으로만 보관 |
+
+`.gitignore`는 화이트리스트 방식이다. 새 폴더를 추적하려면 `!/폴더명/`을 추가한다.
+
+## 새 맥 초기 설정
+
+위에서부터 순서대로 진행한다.
+
+### 1. Homebrew
+
 ```bash
-brew install neovim
-brew install tmux
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-## clone config file
+### 2. 저장소 연결
+
+`~/.config`가 이미 있으므로 clone 대신 그 안에서 초기화한다.
+
 ```bash
-git clone https://github.com/hsoh1990/environment-config.git 
-cp -R environment-config/* ~/.config/
+brew install git gh
+cd ~/.config
+git init
+git remote add origin https://github.com/hsoh1990/dotfiles.git
+git fetch origin
+git checkout main
+git submodule update --init
 ```
 
-## Use Lazy
-```bash
-# init.lua가 첫 실행 시 lazy.nvim을 자동 설치(bootstrap)함
-# nvim을 열면 플러그인이 자동으로 설치됨
-nvim
+같은 이름의 파일이 이미 있으면 `checkout`이 멈춘다. 해당 파일을 옮긴 뒤 다시 실행한다.
 
-# 이후 플러그인 관리
-:Lazy         # 상태 확인 UI
-:Lazy sync    # 설치/업데이트/정리
+### 3. 터미널과 폰트
+
+```bash
+brew install --cask ghostty font-hack-nerd-font
 ```
 
-## VSCode settings (symlink)
+Ghostty는 `~/.config/ghostty/config`를 바로 읽는다. 수정 후 `Cmd+Shift+,`로 다시 읽고, 문법은 `ghostty +validate-config`로 확인한다.
+
+### 4. 셸 (oh-my-zsh)
+
 ```bash
-# VSCode를 한 번도 안 열었으면 User 폴더가 없을 수 있으므로 먼저 생성
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
+git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
+```
+
+oh-my-zsh 설치가 만든 `~/.zshrc`를 저장소의 파일로 바꾼다.
+
+```bash
+mv ~/.zshrc ~/.zshrc.bak
+ln -s ~/.config/zsh/zshrc ~/.zshrc
+```
+
+### 5. 기본 도구
+
+```bash
+brew install neovim im-select ripgrep fd lazygit
+```
+
+### 6. 언어별 도구 (필요한 것만)
+
+`zsh/zshrc`가 아래 도구들을 초기화한다. 설치 안 한 도구는 건너뛰도록 돼 있다.
+
+```bash
+brew install nvm                  # Node
+brew install --cask zulu@17       # Java
+brew install rbenv                # Ruby
+brew install uv                   # Python
+brew install libpq                # psql
+curl -fsSL https://bun.sh/install | bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+### 7. macOS 설정
+
+- 시스템 설정 → 키보드 → 입력 소스 "편집…" → "문서의 입력 소스로 자동 전환" 켜기
+  (앱마다 마지막에 쓰던 한/영 상태를 기억)
+
+## Neovim
+
+기존 LazyVim 흔적이 있으면 먼저 치운다.
+
+```bash
+mv ~/.local/share/nvim ~/.local/share/nvim.bak
+mv ~/.local/state/nvim ~/.local/state/nvim.bak
+mv ~/.cache/nvim ~/.cache/nvim.bak
+```
+
+## VSCode
+
+```bash
 mkdir -p "$HOME/Library/Application Support/Code/User"
-
-# 저장소의 settings.json / keybindings.json을 실제 경로에 심링크로 연결 (-f: 기존 파일 덮어씀)
-ln -sf ~/.config/vscode/settings.json \
-  "$HOME/Library/Application Support/Code/User/settings.json"
-ln -sf ~/.config/vscode/keybindings.json \
-  "$HOME/Library/Application Support/Code/User/keybindings.json"
+ln -sf ~/.config/vscode/settings.json "$HOME/Library/Application Support/Code/User/settings.json"
+ln -sf ~/.config/vscode/keybindings.json "$HOME/Library/Application Support/Code/User/keybindings.json"
 ```
 
-## etc
+## tmux (원격에서 쓸 때만)
+
 ```bash
-brew install lua-language-server
-brew install treesitter
-brew install rg
-
-npm install -g @fsouza/prettierd
-npm install -g typescript-language-server typescript
-npm install -g @tailwindcss/language-server
-npm install -g diagnostic-languageserver
+brew install tmux
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
-## nerd-font ubuntu
-```
-git clone https://github.com/ryanoasis/nerd-fonts
-cd nerd-fonts
-sudo ./install.sh
-```
-
-## nerd-font Mac brew
-```
-brew tap homebrew/cask-fonts
-brew install --cask font-hack-nerd-font 
-```
-
-## nerd-fort Mac curl
-```
-cd ~/Library/Fonts && curl -fLo "Droid Sans Mono for Powerline Nerd Font Complete.otf" https://github.com/ryanoasis/nerd-fonts/raw/master/patched-fonts/DroidSansMono/complete/Droid%20Sans%20Mono%20Nerd%20Font%20Complete.otf
-```
-
-## hotkey 
-```
-ss         ## split window horizontal
-sv         ## split window vertical
-s+ hjkl    ## move window
-sf         ## finder
-<leader>f  ## find file 
-<leader>g  ## live grep
-dw         ## delete back work
-...
-
-<C-t> + ?  ## tmux action
-  %          ## split window vertical
-  "          ## split window vertical
-  hjkl       ## move window
-  <C-hjkl>   ## resize window
-```
+tmux 실행 후 `Ctrl+t` `I`로 플러그인을 설치한다.
