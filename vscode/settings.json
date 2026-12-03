@@ -137,7 +137,8 @@
   },
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }, // 확장 추천 알림 끔
+  },
+  "workbench.startupEditor": "none", // 확장 추천 알림 끔
 
   // "terminal.integrated.defaultLocation": "editor"     // 터미널 위치를 하단 패널 대신 에디터 영역으로
 
