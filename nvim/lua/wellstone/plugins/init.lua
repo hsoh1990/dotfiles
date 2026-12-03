@@ -14,6 +14,8 @@ vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/mason-org/mason.nvim",
   "https://github.com/stevearc/conform.nvim",
+  "https://github.com/nvim-mini/mini.pairs",
+  "https://github.com/windwp/nvim-ts-autotag",
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 })
 
@@ -30,3 +32,4 @@ require("wellstone.plugins.which-key")
 require("wellstone.plugins.lsp")
 require("wellstone.plugins.blink")
 require("wellstone.plugins.conform")
+require("wellstone.plugins.pairs")
