@@ -131,6 +131,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space t t` | 플로팅 터미널 열기/숨기기 |
 | `Space t s` / `Space t v` | 아래 / 오른쪽 터미널 |
 | `Esc Esc` | 터미널에서 일반 모드로 |
+| `Ctrl+a` | 전체 선택 |
+| `y` (선택 중) | 복사. 시스템 클립보드로 들어가서 다른 앱에 붙여넣을 수 있다 |
 
 #### oil.nvim (파일 탐색기)
 
@@ -177,6 +179,15 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space m` | 렌더링 켜기/끄기 |
 
 문서 속 이미지와 mermaid 다이어그램은 snacks.nvim의 이미지 기능이 그림으로 표시한다 (Ghostty 필요).
+
+#### noice.nvim (명령줄 입력창)
+
+`:` 명령과 `/` 검색 입력이 화면 가운데 입력창으로 뜨고, 메시지는 알림으로 나온다.
+
+| 키 | 동작 |
+|---|---|
+| `Tab` / `Shift+Tab`, `Ctrl+j` / `Ctrl+k` | 완성 목록 아래 / 위로 이동 |
+| `:Noice` | 지나간 메시지 다시 보기 |
 
 ### Ghostty (prefix: Ctrl+g)
 

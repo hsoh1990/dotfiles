@@ -12,6 +12,13 @@ for _, key in ipairs({ "h", "j", "k", "l" }) do
   map({ "n", "t" }, "<C-" .. key .. ">", "<cmd>wincmd " .. key .. "<cr>", { desc = "창 이동 " .. key })
 end
 
+-- 전체 선택 (복사는 y, 시스템 클립보드로 들어감)
+map({ "n", "x", "i" }, "<C-a>", "<Esc>ggVG", { desc = "전체 선택" })
+
+-- 명령줄 완성 목록 이동
+map("c", "<C-j>", "<C-n>", { desc = "완성 목록 아래로" })
+map("c", "<C-k>", "<C-p>", { desc = "완성 목록 위로" })
+
 -- 창 분할·닫기
 map("n", "<leader>ws", "<cmd>split<cr>", { desc = "아래로 분할" })
 map("n", "<leader>wv", "<cmd>vsplit<cr>", { desc = "오른쪽으로 분할" })
