@@ -9,6 +9,7 @@ vim.pack.add({
   "https://github.com/MunifTanjim/nui.nvim",
   "https://github.com/folke/noice.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
+  "https://github.com/nvim-treesitter/nvim-treesitter",
 })
 
 require("wellstone.plugins.oil")
@@ -19,3 +20,4 @@ require("wellstone.plugins.render-markdown")
 require("wellstone.plugins.im-select")
 require("wellstone.plugins.noice")
 require("wellstone.plugins.lualine")
+require("wellstone.plugins.treesitter")

@@ -64,7 +64,7 @@ ln -s ~/.config/zsh/zshrc ~/.zshrc
 ### 5. 기본 도구
 
 ```bash
-brew install neovim im-select ripgrep fd lazygit imagemagick
+brew install neovim im-select ripgrep fd lazygit imagemagick tree-sitter-cli
 ```
 
 마크다운 속 mermaid 다이어그램을 nvim 안에 그림으로 표시하려면 `mermaid-cli`도 설치한다 (Node 필요, 7단계의 nvm 설치 후).
@@ -115,6 +115,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 플러그인은 내장 매니저 `vim.pack`으로 관리한다 (Neovim 0.12 이상). `nvim`을 처음 켜면 설치 확인을 묻고, `nvim-pack-lock.json`에 기록된 버전으로 내려받는다. 업데이트는 `:lua vim.pack.update()`.
 
 한글 입력은 `im-select.nvim`이 자동으로 전환한다. 입력 모드를 벗어나면 영문으로 바뀌고, 다시 들어가면 직전에 쓰던 입력 소스로 돌아온다 (`im-select` 필요).
+
+코드 색칠은 treesitter를 쓴다. 언어별 파서는 `nvim-treesitter`가 처음 실행 때 내려받아 빌드한다 (`tree-sitter-cli`와 C 컴파일러 필요). 언어를 추가하려면 `nvim/lua/wellstone/plugins/treesitter.lua`의 목록에 넣는다.
 
 아래 상태줄은 `lualine.nvim`이 그린다. 왼쪽부터 모드, git 브랜치, 변경 줄 수, 파일 경로, 오른쪽에 파일 종류와 커서 위치.
 
