@@ -19,6 +19,10 @@ map({ "n", "x", "i" }, "<C-a>", "<Esc>ggVG", { desc = "전체 선택" })
 map("c", "<C-j>", "<C-n>", { desc = "완성 목록 아래로" })
 map("c", "<C-k>", "<C-p>", { desc = "완성 목록 위로" })
 
+-- 열린 파일
+map("n", "<leader>b", function() Snacks.picker.buffers() end, { desc = "열린 파일 목록" })
+map("n", "<leader>x", function() Snacks.bufdelete() end, { desc = "현재 파일 닫기" })
+
 -- 창 분할·닫기
 map("n", "<leader>ws", "<cmd>split<cr>", { desc = "아래로 분할" })
 map("n", "<leader>wv", "<cmd>vsplit<cr>", { desc = "오른쪽으로 분할" })

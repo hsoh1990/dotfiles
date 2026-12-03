@@ -155,6 +155,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space o` | 파일 찾기 (이름으로) |
 | `Space f` | 내용 검색 (모든 파일의 내부 내용) |
 | `Space r` | 최근 파일 |
+| `Space b` | 열린 파일 목록 |
+| `Space x` | 현재 파일 닫기 (창은 그대로) |
 | `Ctrl+j` / `Ctrl+k` (피커 안) | 아래 / 위로 이동 |
 | `Space g g` | lazygit을 플로팅 창으로 열기. `q`로 닫기 |
 | `Ctrl+h/j/k/l` (lazygit 안) | 패널 / 항목 이동 |
