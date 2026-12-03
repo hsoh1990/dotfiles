@@ -116,6 +116,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 한글 입력은 `im-select.nvim`이 자동으로 전환한다. 입력 모드를 벗어나면 영문으로 바뀌고, 다시 들어가면 직전에 쓰던 입력 소스로 돌아온다 (`im-select` 필요).
 
+아래 상태줄은 `lualine.nvim`이 그린다. 왼쪽부터 모드, git 브랜치, 변경 줄 수, 파일 경로, 오른쪽에 파일 종류와 커서 위치.
+
 ## 단축키
 
 ### Neovim (리더: Space)

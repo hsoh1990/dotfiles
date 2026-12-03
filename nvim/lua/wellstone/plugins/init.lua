@@ -8,6 +8,7 @@ vim.pack.add({
   "https://github.com/keaising/im-select.nvim",
   "https://github.com/MunifTanjim/nui.nvim",
   "https://github.com/folke/noice.nvim",
+  "https://github.com/nvim-lualine/lualine.nvim",
 })
 
 require("wellstone.plugins.oil")
@@ -17,3 +18,4 @@ require("wellstone.plugins.diffview")
 require("wellstone.plugins.render-markdown")
 require("wellstone.plugins.im-select")
 require("wellstone.plugins.noice")
+require("wellstone.plugins.lualine")

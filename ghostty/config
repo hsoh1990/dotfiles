@@ -4,6 +4,9 @@
 theme = wellstone-warm
 background-opacity = 0.9
 background-blur = 20
+# 창 크기를 글자 칸 단위로 맞춰 아래에 남는 픽셀을 없앤다. 그래도 남으면 위아래로 나눈다
+window-step-resize = true
+window-padding-balance = true
 
 # font
 font-size = 14

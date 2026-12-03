@@ -1,8 +1,8 @@
 background = #262624
 foreground = #e5e3da
-cursor-color = #d97757
+cursor-color = #86a8cc
 cursor-text = #262624
-selection-background = #3a3936
+selection-background = #254562
 selection-foreground = #e5e3da
 palette = 0=#1f1e1d
 palette = 1=#e0796b

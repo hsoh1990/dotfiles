@@ -12,3 +12,5 @@ vim.opt.undofile = true
 vim.opt.splitbelow = true
 vim.opt.splitright = true
 vim.opt.autoread = true
+vim.opt.showmode = false
+vim.opt.cmdheight = 0
