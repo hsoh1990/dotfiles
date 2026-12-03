@@ -118,8 +118,9 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space w s` / `Space w v` | 아래 / 오른쪽으로 분할 |
 | `Space w x` | 현재 창 닫기 |
 | `Space w o` | 현재 창만 남기기 |
-| `Space e` | 파일 탐색기(oil.nvim) 열기/닫기. 현재 파일의 폴더에서 시작 |
-| `-` (탐색기 안) | 상위 폴더로 |
+| `Space e` | 파일 탐색기(oil.nvim)를 플로팅 창으로 열기/닫기. 현재 파일의 폴더에서 시작 |
+| `-` / `Esc` (탐색기 안) | 상위 폴더로 / 닫기 |
+| `Ctrl+j` / `Ctrl+k` (탐색기 안) | 아래 / 위 줄로 이동 |
 | `Space o` | 파일 찾기 (이름으로) |
 | `Space f` | 내용 검색 (모든 파일의 내부 내용) |
 | `Space r` | 최근 파일 |
