@@ -3,7 +3,11 @@
 # theme
 theme = wellstone-warm
 background-opacity = 0.9
-background-blur = 20 
+background-blur = 20
+
+# font
+font-size = 14
+font-thicken = true
 
 #key bind
 macos-option-as-alt = true
@@ -12,5 +16,22 @@ keybind = cmd+shift+h=goto_split:left
 keybind = cmd+shift+l=goto_split:right
 keybind = cmd+shift+k=goto_split:top
 keybind = cmd+shift+j=goto_split:bottom
+
+# 화면분할 및 이동 tmux 스타일 (prefix: ctrl+g)
+keybind = ctrl+g>s=new_split:down
+keybind = ctrl+g>v=new_split:right
+keybind = ctrl+g>h=goto_split:left
+keybind = ctrl+g>j=goto_split:bottom
+keybind = ctrl+g>k=goto_split:top
+keybind = ctrl+g>l=goto_split:right
+keybind = ctrl+g>x=close_surface
+keybind = ctrl+g>z=toggle_split_zoom
+keybind = ctrl+g>c=new_tab
+keybind = ctrl+g>ctrl+h=resize_split:left,50
+keybind = ctrl+g>ctrl+j=resize_split:down,50
+keybind = ctrl+g>ctrl+k=resize_split:up,50
+keybind = ctrl+g>ctrl+l=resize_split:right,50
+# ctrl+g 두 번 = 원래 ctrl+g 전달
+keybind = ctrl+g>ctrl+g=text:\x07
 
 
