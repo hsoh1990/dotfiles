@@ -16,6 +16,7 @@ vim.pack.add({
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/nvim-mini/mini.pairs",
   "https://github.com/windwp/nvim-ts-autotag",
+  "https://github.com/folke/todo-comments.nvim",
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 })
 
@@ -33,3 +34,4 @@ require("wellstone.plugins.lsp")
 require("wellstone.plugins.blink")
 require("wellstone.plugins.conform")
 require("wellstone.plugins.pairs")
+require("wellstone.plugins.todo-comments")

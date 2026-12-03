@@ -164,6 +164,7 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 | `Space o` | 파일 찾기 (이름으로) |
 | `Space f` | 내용 검색 (모든 파일의 내부 내용) |
 | `Space r` | 최근 파일 |
+| `Space T` | 프로젝트 전체 TODO 목록 (`TODO:`, `FIXME:` 등. todo-comments.nvim이 강조) |
 | `Space b` | 열린 파일 목록 |
 | `Space x` | 현재 파일 닫기 (창은 그대로) |
 | `Ctrl+j` / `Ctrl+k` (피커 안) | 아래 / 위로 이동 |

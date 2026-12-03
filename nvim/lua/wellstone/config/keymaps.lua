@@ -43,6 +43,7 @@ map("n", "<leader>e", function() require("oil").toggle_float() end, { desc = "�
 map("n", "<leader>o", function() Snacks.picker.files() end, { desc = "파일 찾기" })
 map("n", "<leader>f", function() Snacks.picker.grep() end, { desc = "내용 검색" })
 map("n", "<leader>r", function() Snacks.picker.recent() end, { desc = "최근 파일" })
+map("n", "<leader>T", function() Snacks.picker.todo_comments() end, { desc = "TODO 목록" })
 
 -- git 변경 (gitsigns.nvim)
 map("n", "<leader>gj", function() require("gitsigns").nav_hunk("next") end, { desc = "다음 변경으로" })
