@@ -67,7 +67,18 @@ ln -s ~/.config/zsh/zshrc ~/.zshrc
 brew install neovim im-select ripgrep fd lazygit
 ```
 
-### 6. 언어별 도구 (필요한 것만)
+### 6. 앱
+
+```bash
+brew install --cask google-chrome slack notion claude jetbrains-toolbox
+```
+
+Homebrew에 없어서 직접 설치하는 것:
+
+- 카카오톡: App Store
+- Spectacle: 개발 중단으로 cask가 없다. [GitHub 릴리스](https://github.com/eczarny/spectacle/releases)에서 받거나, 단축키가 같은 후속 앱 Rectangle로 대체한다 (`brew install --cask rectangle`).
+
+### 7. 언어별 도구 (필요한 것만)
 
 `zsh/zshrc`가 아래 도구들을 초기화한다. 설치 안 한 도구는 건너뛰도록 돼 있다.
 
@@ -80,7 +91,7 @@ brew install libpq                # psql
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-### 7. macOS 설정
+### 8. macOS 설정
 
 - 시스템 설정 → 키보드 → 입력 소스 "편집…" → "문서의 입력 소스로 자동 전환" 켜기
   (앱마다 마지막에 쓰던 한/영 상태를 기억)
