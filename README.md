@@ -122,6 +122,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 저장할 때 `conform.nvim`이 prettier로 코드를 정리한다. 프로젝트에 prettier 설정 파일이 있고 `node_modules`에 prettier가 설치돼 있을 때만 동작한다.
 
+파일 아이콘은 Ghostty에서만 켠다. Nerd Font가 없는 터미널(예: Claude 데스크톱의 터미널 패널)에서는 네모로 깨지기 때문에 글자만 보여준다. 다른 터미널에서 켜려면 `NERD_FONT=1 nvim`으로 실행한다.
+
 아래 상태줄은 `lualine.nvim`이 그린다. 왼쪽부터 모드, git 브랜치, 변경 줄 수, 파일 경로, 오른쪽에 파일 종류와 커서 위치.
 
 ## 단축키

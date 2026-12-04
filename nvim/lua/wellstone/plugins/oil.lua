@@ -1,4 +1,7 @@
+local icons = require("wellstone.utils.icons")
+
 require("oil").setup({
+  columns = icons and { "icon" } or {},
   view_options = {
     show_hidden = true,
   },

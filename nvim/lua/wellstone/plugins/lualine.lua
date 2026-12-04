@@ -38,6 +38,7 @@ local theme = {
 require("lualine").setup({
   options = {
     theme = theme,
+    icons_enabled = require("wellstone.utils.icons"),
     globalstatus = true,
     section_separators = "",
     component_separators = "",
