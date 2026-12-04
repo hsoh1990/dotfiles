@@ -36,8 +36,11 @@ map("n", "<leader>wv", "<cmd>vsplit<cr>", { desc = "오른쪽으로 분할" })
 map("n", "<leader>wx", "<cmd>close<cr>", { desc = "현재 창 닫기" })
 map("n", "<leader>wo", "<cmd>only<cr>", { desc = "현재 창만 남기기" })
 
--- 파일 탐색기 (oil.nvim)
-map("n", "<leader>e", function() require("oil").toggle_float() end, { desc = "파일 탐색기 열기/닫기" })
+-- 파일 탐색기: 트리(snacks.nvim), 폴더 편집(oil.nvim)
+map("n", "<leader>e", function()
+  Snacks.explorer({ layout = { preset = "default" }, auto_close = true })
+end, { desc = "파일 탐색기 (트리)" })
+map("n", "<leader>E", function() require("oil").toggle_float() end, { desc = "파일 탐색기 (oil, 폴더 편집)" })
 
 -- 피커 (snacks.nvim)
 map("n", "<leader>o", function() Snacks.picker.files() end, { desc = "파일 찾기" })
