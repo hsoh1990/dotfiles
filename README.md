@@ -64,7 +64,7 @@ ln -s ~/.config/zsh/zshrc ~/.zshrc
 ### 5. 기본 도구
 
 ```bash
-brew install neovim im-select ripgrep fd lazygit imagemagick tree-sitter-cli
+brew install neovim im-select ripgrep fd lazygit imagemagick tree-sitter-cli openjdk@25
 ```
 
 마크다운 속 mermaid 다이어그램을 nvim 안에 그림으로 표시하려면 `mermaid-cli`도 설치한다 (Node 필요, 7단계의 nvm 설치 후).
@@ -119,6 +119,8 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 코드 색칠은 treesitter를 쓴다. 언어별 파서는 `nvim-treesitter`가 처음 실행 때 내려받아 빌드한다 (`tree-sitter-cli`와 C 컴파일러 필요). 언어를 추가하려면 `nvim/lua/wellstone/plugins/treesitter.lua`의 목록에 넣는다.
 
 언어 서버(LSP)는 `mason.nvim`이 처음 실행 때 내려받는다 (Node 필요). 서버를 추가하려면 `nvim/lua/wellstone/plugins/lsp.lua`의 목록에 넣는다. 설치 상태는 `:Mason`으로 본다.
+
+Java는 `nvim-jdtls`가 프로젝트(Gradle/Maven 루트)마다 `jdtls` 서버를 띄운다. 서버 실행에는 JDK 25(`openjdk@25`)가 필요하고, 프로젝트 분석에는 설치된 JDK 8/11/17을 쓴다. Lombok을 지원한다. Gradle 프로젝트를 열면 프로젝트 폴더에 `bin/`과 `.gradle/`이 생긴다.
 
 저장할 때 `conform.nvim`이 prettier로 코드를 정리한다. 프로젝트에 prettier 설정 파일이 있고 `node_modules`에 prettier가 설치돼 있을 때만 동작한다.
 
@@ -215,7 +217,7 @@ mv ~/.cache/nvim ~/.cache/nvim.bak
 
 #### LSP (nvim-lspconfig, mason.nvim)
 
-언어 서버가 붙은 파일에서만 동작한다. 대상: HTML, CSS, Tailwind, JavaScript, TypeScript, Lua. 프로젝트에 eslint 설정이 있으면 규칙 위반도 오류로 표시한다.
+언어 서버가 붙은 파일에서만 동작한다. 대상: HTML, CSS, Tailwind, JavaScript, TypeScript, Lua, Java. 프로젝트에 eslint 설정이 있으면 규칙 위반도 오류로 표시한다.
 
 | 키 | 동작 |
 |---|---|

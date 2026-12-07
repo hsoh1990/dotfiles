@@ -8,12 +8,16 @@ local servers = {
   ["eslint-lsp"] = "eslint", -- 프로젝트의 eslint 규칙 위반을 오류로 표시
 }
 
+-- 설치만 하고 여기서 켜지는 않는 것 (Java 서버는 plugins/java.lua가 프로젝트별로 띄운다)
+local install_only = { "jdtls" }
+
 require("mason").setup({ ui = { border = "rounded" } })
 
 -- 없는 서버만 설치
 local registry = require("mason-registry")
 registry.refresh(function()
-  for package in pairs(servers) do
+  local packages = vim.list_extend(vim.tbl_keys(servers), install_only)
+  for _, package in ipairs(packages) do
     local ok, pkg = pcall(registry.get_package, package)
     if ok and not pkg:is_installed() then
       pkg:install()

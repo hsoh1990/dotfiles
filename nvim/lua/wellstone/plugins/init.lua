@@ -13,6 +13,7 @@ vim.pack.add({
   "https://github.com/folke/which-key.nvim",
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/mason-org/mason.nvim",
+  "https://github.com/mfussenegger/nvim-jdtls",
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/nvim-mini/mini.pairs",
   "https://github.com/windwp/nvim-ts-autotag",
@@ -35,3 +36,4 @@ require("wellstone.plugins.blink")
 require("wellstone.plugins.conform")
 require("wellstone.plugins.pairs")
 require("wellstone.plugins.todo-comments")
+require("wellstone.plugins.java")
