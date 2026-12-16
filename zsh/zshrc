@@ -25,6 +25,7 @@ prompt_context() {
 # ── alias ────────────────────────────────
 alias vi=nvim
 alias brew-latest="brew update && brew upgrade && brew cleanup"
+alias db="$HOME/Workspace/Truevalue/database/db"
 alias setJava8='export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)'
 alias setJava11='export JAVA_HOME=$(/usr/libexec/java_home -v 11)'
 alias setJava17='export JAVA_HOME=$(/usr/libexec/java_home -v 17)'
