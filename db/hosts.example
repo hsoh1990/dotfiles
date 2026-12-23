@@ -1,0 +1,2 @@
+# hosts로 복사해서 채운다. 이름 호스트 포트 DB 사용자 (비밀번호는 .pgpass에)
+local 127.0.0.1 5432 mydb postgres

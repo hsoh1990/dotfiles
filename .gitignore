@@ -7,5 +7,11 @@
 !/tmux/
 !/vscode/
 !/zsh/
+!/db/
 !/.gitignore
 !/README.md
+
+# db: 스크립트와 예시만 추적 (hosts, .pgpass는 접속 정보라 제외)
+/db/*
+!/db/db
+!/db/hosts.example

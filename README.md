@@ -8,6 +8,7 @@ macOS 개발 환경 설정. `~/.config` 자체가 이 저장소다.
 | `nvim/` | Neovim 설정 (LazyVim 제거 후 직접 조립 중) |
 | `vscode/` | settings.json, keybindings.json |
 | `zsh/` | `zshrc`. `~/.zshrc`가 이 파일을 가리키는 심링크 |
+| `db/` | `db` 명령. 할리퀸으로 PostgreSQL 접속. 접속 정보(`hosts`, `.pgpass`)는 추적 안 함 |
 | `tmux/` | 로컬에서는 Ghostty 분할로 대체. 원격용으로만 보관 |
 
 `.gitignore`는 화이트리스트 방식이다. 새 폴더를 추적하려면 `!/폴더명/`을 추가한다.
@@ -269,6 +270,19 @@ Java는 `nvim-jdtls`가 프로젝트(Gradle/Maven 루트)마다 `jdtls` 서버�
 | `Ctrl+g` `c` | 새 탭 |
 | `Ctrl+g` `o` | 현재 경로를 Finder로 열기 (셸 프롬프트에서만) |
 | `Ctrl+g` `Ctrl+g` | 원래 `Ctrl+g`를 안쪽 프로그램에 전달 |
+
+## DB (할리퀸)
+
+터미널용 SQL 클라이언트. `db <이름>`으로 접속한다 (`db <이름> -r`은 읽기 전용).
+
+```bash
+uv tool install harlequin --with harlequin-postgres --with harlequin-h2
+```
+
+접속 정보는 저장소에 없다. 새 맥에서는 `db/` 폴더에 두 파일을 직접 만든다.
+
+- `hosts`: `hosts.example`을 복사해서 `이름 호스트 포트 DB 사용자`를 한 줄씩 적는다.
+- `.pgpass`: `호스트:포트:DB:사용자:비밀번호`를 한 줄씩 적고 `chmod 600` 한다. 없는 DB는 접속할 때 비밀번호를 물어본다.
 
 ## VSCode
 

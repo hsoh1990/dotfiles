@@ -1,0 +1,29 @@
+#!/bin/zsh
+# 할리퀸으로 PostgreSQL 접속. 사용법: db <이름> [할리퀸 옵션]   예: db dreamappeal -r (읽기 전용)
+# 접속 정보는 같은 폴더의 hosts, 비밀번호는 .pgpass에 둔다 (둘 다 git에 안 올린다).
+# .pgpass에 없는 DB는 비밀번호를 물어본다.
+
+dir=${0:A:h}
+hosts=$dir/hosts
+export PGPASSFILE=$dir/.pgpass
+
+name=$1
+[[ $# -gt 0 ]] && shift
+
+[[ -f $hosts ]] || { print -u2 "$hosts 파일이 없어. hosts.example을 복사해서 채워."; exit 1 }
+
+line=(${=$(awk -v n="$name" '$1 == n && !/^#/ { print $2, $3, $4, $5; exit }' $hosts)})
+if (( $#line != 4 )); then
+  print -u2 "사용법: db <이름> [-r 읽기 전용]"
+  print -u2 "이름: $(awk '!/^#/ && NF { printf "%s ", $1 }' $hosts)"
+  exit 1
+fi
+host=$line[1] port=$line[2] db=$line[3] user=$line[4]
+
+if [[ -z $PGPASSWORD ]] && ! grep -qs "^${host//./\\.}:$port:$db:$user:" $PGPASSFILE; then
+  read -rs "PGPASSWORD?$user@$host/$db 비밀번호: "
+  print
+  export PGPASSWORD
+fi
+
+exec harlequin --locale en_US.UTF-8 -a postgres -h $host -p $port -U $user -d $db "$@"
