@@ -8,7 +8,7 @@ macOS 개발 환경 설정. `~/.config` 자체가 이 저장소다.
 | `nvim/` | Neovim 설정 (LazyVim 제거 후 직접 조립 중) |
 | `vscode/` | settings.json, keybindings.json |
 | `zsh/` | `zshrc`. `~/.zshrc`가 이 파일을 가리키는 심링크 |
-| `db/` | `db` 명령. lazysql로 PostgreSQL 접속. 접속 정보(`hosts`, `.pgpass`)는 추적 안 함 |
+| `db/` | `db` 명령(lazysql로 PostgreSQL 접속)과 lazysql 키 설정. 접속 정보(`hosts`, `.pgpass`)는 추적 안 함 |
 | `tmux/` | 로컬에서는 Ghostty 분할로 대체. 원격용으로만 보관 |
 
 `.gitignore`는 화이트리스트 방식이다. 새 폴더를 추적하려면 `!/폴더명/`을 추가한다.
@@ -271,6 +271,51 @@ Java는 `nvim-jdtls`가 프로젝트(Gradle/Maven 루트)마다 `jdtls` 서버�
 | `Ctrl+g` `o` | 현재 경로를 Finder로 열기 (셸 프롬프트에서만) |
 | `Ctrl+g` `Ctrl+g` | 원래 `Ctrl+g`를 안쪽 프로그램에 전달 |
 
+### lazysql (`db <이름>`)
+
+커서가 있는 영역(트리, 표, 편집기)에 따라 키가 다르다. **굵은 키**는 `db/lazysql.toml`에서 바꾼 것이다.
+
+| 키 | 동작 |
+|---|---|
+| **`Ctrl+h`** / **`Ctrl+l`** | 트리(왼쪽) / 표(오른쪽)로 이동 (기본 `H` / `L`) |
+| `?` / `q` | 도움말 / 종료 |
+| `Backspace` | 접속 목록 화면으로 |
+
+**트리**
+
+| 키 | 동작 |
+|---|---|
+| `j` / `k`, `g` / `G` | 이동, 맨 위 / 맨 아래 |
+| `/`, `n` / `N` | 테이블 검색, 다음 / 이전 결과 |
+| `Enter` | 테이블 열기 |
+
+**표**
+
+| 키 | 동작 |
+|---|---|
+| `h` `j` `k` `l` | 칸 이동 |
+| `>` / `<` | 다음 / 이전 페이지 (한 페이지 300줄) |
+| `/` | `WHERE` 조건으로 걸러 보기 |
+| **`Ctrl+k`** / **`Ctrl+j`** | 현재 컬럼 오름차순 / 내림차순 정렬 (기본 `K` / `J`) |
+| `c` | 칸 수정 (`Enter`로 대기 목록에 추가) |
+| `o` / `O` / `d` | 줄 추가 / 복제 / 삭제 |
+| `Ctrl+s` | 대기 중인 수정의 쿼리 목록 보기. 거기서 `Ctrl+s`를 한 번 더 눌러야 DB에 반영 (`d`는 쿼리 하나 취소) |
+| `Enter` | 외래 키 칸에서 가리키는 줄로 이동 |
+| `y` | 칸 값 복사 |
+| `1`~`5` | Records / Columns / Constraints / Foreign Keys / Indexes |
+| `]` / `[` | 다음 / 이전 탭 |
+| **`Ctrl+x`** | 탭 닫기 (기본 `X`) |
+
+**쿼리 편집기**
+
+| 키 | 동작 |
+|---|---|
+| `Ctrl+e` | 편집기 열기 |
+| `Ctrl+r` | 쿼리 실행. 확인 단계 없이 바로 실행된다 |
+| `Esc` | 입력 모드 → 일반 모드, 한 번 더 누르면 결과 표로 |
+| `/` | 결과 표에서 편집기로 돌아가기 |
+| **`Ctrl+o`** | 쿼리를 nvim으로 열기 (기본 `Ctrl+Space`) |
+
 ## DB (lazysql)
 
 터미널용 DB 클라이언트. `db <이름>`으로 접속한다 (`db <이름> -r`은 읽기 전용).
@@ -284,7 +329,9 @@ brew install lazysql
 - `hosts`: `hosts.example`을 복사해서 `이름 호스트 포트 DB 사용자`를 한 줄씩 적는다.
 - `.pgpass`: `호스트:포트:DB:사용자:비밀번호`를 한 줄씩 적고 `chmod 600` 한다. 없는 DB는 접속할 때 비밀번호를 물어본다.
 
-lazysql 설정(`~/Library/Application Support/lazysql/config.toml`)도 저장소 밖에 둔다. 앱에서 접속을 저장하면 비밀번호가 이 파일에 들어가기 때문이다. 쿼리 편집기에서 여는 외부 편집기는 `zshrc`의 `SQL_EDITOR`로 정한다.
+키 설정은 `db/lazysql.toml`에 있다. `db`가 실행할 때마다 이 파일을 `db/.lazysql.toml`로 복사해서 lazysql에 넘긴다. 앱에서 접속을 저장하면 비밀번호가 설정 파일에 들어가는데, 그게 추적하는 파일이 아니라 사본에 쓰이게 하려는 것이다. `lazysql`을 직접 실행하면 이 키 설정이 적용되지 않는다.
+
+쿼리 편집기에서 여는 외부 편집기는 `zshrc`의 `SQL_EDITOR`로 정한다. 단축키는 위 "단축키" 섹션에 있다.
 
 ## VSCode
 

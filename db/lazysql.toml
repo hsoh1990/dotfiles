@@ -1,0 +1,15 @@
+# lazysql 키 설정. db 스크립트가 실행할 때마다 .lazysql.toml로 복사해서 쓴다.
+# (앱에서 접속을 저장하면 비밀번호가 설정 파일에 들어가므로, 추적하는 이 파일은 앱이 직접 쓰지 않게 한다)
+# 키 이름은 tcell 기준. Ctrl+h는 "Backspace"라고 적는다 (실제 백스페이스 키는 "Backspace2").
+
+[keymap.Home]
+MoveLeft = "Backspace" # Ctrl+h: 트리로
+MoveRight = "Ctrl-L"   # 표로
+
+[keymap.Table]
+SortDesc = "Ctrl-J"  # 기본 J
+SortAsc = "Ctrl-K"   # 기본 K
+TabClose = "Ctrl-X"  # 기본 X
+
+[keymap.Editor]
+OpenInExternalEditor = "Ctrl-O" # 기본 Ctrl+Space는 macOS 한영 전환과 겹친다
