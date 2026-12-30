@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 할리퀸으로 PostgreSQL 접속. 사용법: db <이름> [할리퀸 옵션]   예: db dreamappeal -r (읽기 전용)
+# lazysql로 PostgreSQL 접속. 사용법: db <이름> [-r]   예: db dreamappeal -r (읽기 전용)
 # 접속 정보는 같은 폴더의 hosts, 비밀번호는 .pgpass에 둔다 (둘 다 git에 안 올린다).
 # .pgpass에 없는 DB는 비밀번호를 물어본다.
 
@@ -26,4 +26,6 @@ if [[ -z $PGPASSWORD ]] && ! grep -qs "^${host//./\\.}:$port:$db:$user:" $PGPASS
   export PGPASSWORD
 fi
 
-exec harlequin --locale en_US.UTF-8 -a postgres -h $host -p $port -U $user -d $db "$@"
+# -r은 lazysql의 -read-only로 바꿔 넘긴다
+opts=(-no-telemetry ${@/#%-r/-read-only})
+exec lazysql $opts "postgres://$user@$host:$port/$db"

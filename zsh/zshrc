@@ -35,6 +35,7 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$PATH"
 export PATH="$HOME/.local/bin:$PATH"            # claude, uv tool
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH" # psql
+export SQL_EDITOR=nvim                          # lazysql 외부 편집기
 
 # ── 언어별 도구 ──────────────────────────
 # java (zulu)
